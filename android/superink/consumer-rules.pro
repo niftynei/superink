@@ -1,0 +1,2 @@
+-keep class dev.superink.InkDocument { native <methods>; }
+-keep class dev.superink.InkTiles { native <methods>; }

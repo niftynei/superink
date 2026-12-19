@@ -1,0 +1,52 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:orientation="vertical">
+    <RelativeLayout android:id="@+id/thread"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="32"
+        android:paddingHorizontal="24dp" android:paddingTop="12dp">
+        <LinearLayout android:id="@+id/heading" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView style="@style/Heading" android:text="@string/app_name" android:textSize="28sp"
+                android:gravity="center_vertical" android:drawableStart="@drawable/ic_reply"
+                android:drawablePadding="12dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/local" android:textColor="#333333" android:textSize="15sp"/>
+        </LinearLayout>
+        <View android:id="@+id/rule" android:layout_below="@id/heading"
+            android:layout_width="match_parent" android:layout_height="2dp"
+            android:layout_marginVertical="14dp" android:background="#111111"/>
+        <TextView android:id="@+id/sender" android:layout_below="@id/rule"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/sender" android:textColor="#111111" android:textSize="16sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp"/>
+        <TextView android:id="@+id/question" android:layout_below="@id/sender"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingHorizontal="18dp" android:paddingVertical="12dp"
+            android:background="@drawable/paper" android:textColor="#111111"
+            android:textSize="20sp" android:text="@string/message"/>
+        <ImageView android:id="@+id/attachment" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_below="@id/question"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="12dp" android:adjustViewBounds="true"
+            android:padding="8dp" android:background="@drawable/paper" android:visibility="gone"
+            android:contentDescription="@string/preview_description"/>
+    </RelativeLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="24dp" android:paddingEnd="8dp" android:gravity="center_vertical">
+        <TextView style="@style/Heading" android:text="@string/compose"/>
+        <Button style="@style/Action" android:id="@+id/tools" android:text="@string/more"/>
+        <Button style="@style/Action" android:id="@+id/expand" android:text="@string/expand"/>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="2dp" android:background="#111111"/>
+    <dev.superink.InkEditor android:id="@+id/editor" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="68"/>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#111111"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp" android:paddingVertical="8dp" android:gravity="center_vertical">
+        <Button style="@style/Action" android:id="@+id/input" android:text="@string/stylus"/>
+        <Button style="@style/Action" android:id="@+id/fit" android:text="@string/fit_page"/>
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <Button style="@style/Action" android:id="@+id/preview" android:text="@string/preview"
+            android:textColor="#FFFFFF" android:background="#111111" android:paddingHorizontal="24dp"/>
+    </LinearLayout>
+</LinearLayout>

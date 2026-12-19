@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Ink Reply</string>
+    <string name="local">Offline demo · Temporary draft</string>
+    <string name="sender">Casey</string>
+    <string name="message">Can you sketch where we should meet?</string>
+    <string name="preview_description">Preview of your handwritten reply</string>
+    <string name="compose">Your reply</string>
+    <string name="more">All tools</string>
+    <string name="fewer">Fewer tools</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+    <string name="stylus">Stylus only</string>
+    <string name="touch">Pen + touch</string>
+    <string name="fit_page">Fit page</string>
+    <string name="fit_width">Fit width</string>
+    <string name="preview">Preview reply</string>
+    <string name="empty">Write a reply first.</string>
+    <string name="full">The page is full. Undo a stroke or clear the page.</string>
+</resources>

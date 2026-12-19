@@ -1,0 +1,33 @@
+.DS_Store
+.local/
+.gradle/
+.idea/
+.cxx/
+__pycache__/
+local.properties
+*.iml
+*.log
+
+# Local signing keys
+*.keystore
+*.jks
+*.key
+*.p12
+
+# Build products and device captures
+build/
+dist/
+captures/
+*.apk
+*.aab
+*.aar
+*.idsig
+
+# Handwritten sheets, recovery copies and local test inputs
+*.note
+*.note.*
+*.superink
+*.superink.*
+notes/
+test-data/
+testdata/

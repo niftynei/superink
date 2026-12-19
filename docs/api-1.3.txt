@@ -1,0 +1,293 @@
+Android public API
+
+public final class dev.superink.InkAutosave {
+  public dev.superink.InkAutosave(dev.superink.InkStore, java.lang.String, java.util.concurrent.Executor, java.util.function.Consumer<dev.superink.InkAutosave$State>);
+  public dev.superink.InkAutosave$State state();
+  public void changed(dev.superink.InkDocument);
+  public void flush();
+  public void flush(java.util.function.Consumer<java.lang.Boolean>);
+}
+
+public final class dev.superink.InkAutosave$State extends java.lang.Enum<dev.superink.InkAutosave$State> {
+  public static final dev.superink.InkAutosave$State SAVED;
+  public static final dev.superink.InkAutosave$State SAVING;
+  public static final dev.superink.InkAutosave$State FAILED;
+  public static dev.superink.InkAutosave$State[] values();
+  public static dev.superink.InkAutosave$State valueOf(java.lang.String);
+}
+
+public final class dev.superink.InkDocument {
+  public final int width;
+  public final int height;
+  public static final int DEFAULT_POINTS = 262144;
+  public static final int DEFAULT_OPERATIONS = 8192;
+  public dev.superink.InkDocument(int, int, int, int);
+  public dev.superink.InkDocument$Snapshot snapshot();
+  public static dev.superink.InkDocument read(java.io.InputStream) throws java.io.IOException;
+  public static dev.superink.InkDocument read(java.io.InputStream, int, int, int) throws java.io.IOException;
+  public boolean begin(boolean, float, float, float, float);
+  public boolean begin(dev.superink.InkDocument$Stroke$Tool, float, float, float, float);
+  public boolean append(float, float, float, int);
+  public boolean commit();
+  public void cancel();
+  public boolean undo();
+  public boolean redo();
+  public boolean clear();
+  public void reset();
+  public boolean canRedo();
+  public int count();
+  public dev.superink.InkDocument$StrokeStyle strokeStyle(int);
+  public dev.superink.InkDocument$Stroke stroke(int);
+  public boolean bounds(int[]);
+}
+
+public final class dev.superink.InkDocument$Snapshot {
+  public int size();
+  public byte[] toByteArray();
+  public void writeTo(java.io.OutputStream) throws java.io.IOException;
+}
+
+public final class dev.superink.InkDocument$Stroke extends dev.superink.InkDocument$StrokeStyle {
+  public final float[] samples;
+}
+
+public final class dev.superink.InkDocument$Stroke$Tool extends java.lang.Enum<dev.superink.InkDocument$Stroke$Tool> {
+  public static final dev.superink.InkDocument$Stroke$Tool PEN;
+  public static final dev.superink.InkDocument$Stroke$Tool ERASER;
+  public static final dev.superink.InkDocument$Stroke$Tool CLEAR;
+  public static final dev.superink.InkDocument$Stroke$Tool STROKE_ERASER;
+  public static final dev.superink.InkDocument$Stroke$Tool FIXED_PEN;
+  public static final dev.superink.InkDocument$Stroke$Tool MARKER;
+  public static final dev.superink.InkDocument$Stroke$Tool CALLIGRAPHY;
+  public static final dev.superink.InkDocument$Stroke$Tool LIGHT_MARKER;
+  public static final dev.superink.InkDocument$Stroke$Tool DARK_MARKER;
+  public static final dev.superink.InkDocument$Stroke$Tool DIRECTIONAL_CALLIGRAPHY;
+  public static dev.superink.InkDocument$Stroke$Tool[] values();
+  public static dev.superink.InkDocument$Stroke$Tool valueOf(java.lang.String);
+  public boolean isMarker();
+  public boolean isCalligraphy();
+}
+
+public class dev.superink.InkDocument$StrokeStyle {
+  public final dev.superink.InkDocument$Stroke$Tool tool;
+  public final float diameter;
+  public float diameterAtPressure(float);
+}
+
+public final class dev.superink.InkEditor extends android.widget.LinearLayout {
+  public dev.superink.InkEditor(android.content.Context);
+  public dev.superink.InkEditor(android.content.Context, android.util.AttributeSet);
+  public dev.superink.SuperInkView ink();
+  public dev.superink.InkEditor$Position toolbarPosition();
+  public void setToolbarPosition(dev.superink.InkEditor$Position);
+  public void setTools(dev.superink.InkEditor$Action...);
+  public void setPenWidths(float...);
+  public void setEnabled(boolean);
+}
+
+public final class dev.superink.InkEditor$Action extends java.lang.Enum<dev.superink.InkEditor$Action> {
+  public static final dev.superink.InkEditor$Action FIXED;
+  public static final dev.superink.InkEditor$Action PRESSURE;
+  public static final dev.superink.InkEditor$Action WIDTH;
+  public static final dev.superink.InkEditor$Action ERASE_STROKE;
+  public static final dev.superink.InkEditor$Action ERASE_PIXELS;
+  public static final dev.superink.InkEditor$Action UNDO;
+  public static final dev.superink.InkEditor$Action REDO;
+  public static final dev.superink.InkEditor$Action CLEAR;
+  public static final dev.superink.InkEditor$Action REDRAW;
+  public static final dev.superink.InkEditor$Action PEN_MODE;
+  public static final dev.superink.InkEditor$Action PENS;
+  public static dev.superink.InkEditor$Action[] values();
+  public static dev.superink.InkEditor$Action valueOf(java.lang.String);
+}
+
+public final class dev.superink.InkEditor$Position extends java.lang.Enum<dev.superink.InkEditor$Position> {
+  public static final dev.superink.InkEditor$Position TOP;
+  public static final dev.superink.InkEditor$Position BOTTOM;
+  public static final dev.superink.InkEditor$Position HIDDEN;
+  public static dev.superink.InkEditor$Position[] values();
+  public static dev.superink.InkEditor$Position valueOf(java.lang.String);
+}
+
+public final class dev.superink.InkStore {
+  public dev.superink.InkStore(java.io.File);
+  public static boolean validName(java.lang.String);
+  public dev.superink.InkStore$Loaded load(java.lang.String) throws java.io.IOException;
+  public void save(java.lang.String, dev.superink.InkDocument$Snapshot) throws java.io.IOException;
+  public java.util.List<java.lang.String> names() throws java.io.IOException;
+  public void delete(java.lang.String) throws java.io.IOException;
+}
+
+public final class dev.superink.InkStore$Loaded {
+  public final dev.superink.InkDocument document;
+  public final boolean recovered;
+}
+
+public interface dev.superink.LiveInk {
+  public abstract boolean start(android.view.View, android.graphics.Rect, float);
+  public default boolean startPen(android.view.View, android.graphics.Rect, float, boolean);
+  public default boolean startPen(android.view.View, android.graphics.Rect, float, dev.superink.SuperInkView$PenMode);
+  public default boolean startMarker(android.view.View, android.graphics.Rect, float, dev.superink.SuperInkView$MarkerShade);
+  public default boolean startEraser(android.view.View, android.graphics.Rect, float, dev.superink.SuperInkView$EraserMode);
+  public abstract boolean active();
+  public default boolean fixedWidth();
+  public abstract void flush();
+  public abstract void stop();
+}
+
+public final class dev.superink.PenTools {
+  public dev.superink.PenTools(dev.superink.SuperInkView);
+  public java.lang.String penLabel();
+  public java.lang.String widthLabel();
+  public void cycleWidth();
+  public void switchPen();
+  public void showPicker(java.lang.Runnable);
+  public static android.widget.Button eraserButton(android.content.Context, dev.superink.SuperInkView$EraserMode);
+}
+
+public final class dev.superink.SuperInkView extends android.view.View {
+  public void setObserver(dev.superink.SuperInkView$Observer);
+  public dev.superink.SuperInkView(android.content.Context);
+  public dev.superink.SuperInkView(android.content.Context, android.util.AttributeSet);
+  public dev.superink.InkDocument document();
+  public dev.superink.SuperInkView$PenMode penMode();
+  public dev.superink.SuperInkView$MarkerShade markerShade();
+  public void setMarkerShade(dev.superink.SuperInkView$MarkerShade);
+  public float penWidth();
+  public dev.superink.SuperInkView$EraserMode eraserMode();
+  public boolean isErasing();
+  public boolean isStylusOnly();
+  public dev.superink.SuperInkView$ScaleMode scaleMode();
+  public android.graphics.Rect pageBounds();
+  public void setScaleMode(dev.superink.SuperInkView$ScaleMode);
+  public void setEnabled(boolean);
+  public void setDocument(dev.superink.InkDocument);
+  public void setStylusOnly(boolean);
+  public void setEraser(boolean);
+  public void setEraserMode(dev.superink.SuperInkView$EraserMode);
+  public void setNativeEraserPreview(boolean);
+  public dev.superink.SuperInkView$EraserMode eraserOverlay();
+  public void setStrokeEraseHoldMillis(int);
+  public void setPenWidth(float);
+  public void setPressureWidthOverride(float, float);
+  public void setOnCapacityReached(java.lang.Runnable);
+  public void setOnChange(java.lang.Runnable);
+  public void setAndroidPreview(boolean);
+  public void setLiveInk(dev.superink.LiveInk);
+  public void setPenMode(dev.superink.SuperInkView$PenMode);
+  public boolean isFixedWidthPen();
+  public boolean setMantaPreview(boolean);
+  public void setEarlyDotPreview(boolean);
+  public void setPenLiftFilter(boolean);
+  public boolean overlayActive();
+  public void setOverlayIdleClearMillis(int);
+  public void refresh();
+  public boolean onHoverEvent(android.view.MotionEvent);
+  public boolean onTouchEvent(android.view.MotionEvent);
+  public void redraw();
+  public void undo();
+  public void redo();
+  public void clear();
+  public void reset();
+  public android.graphics.Bitmap snapshot(int);
+  public void onWindowFocusChanged(boolean);
+  public void onVisibilityAggregated(boolean);
+}
+
+public final class dev.superink.SuperInkView$EraserMode extends java.lang.Enum<dev.superink.SuperInkView$EraserMode> {
+  public static final dev.superink.SuperInkView$EraserMode PIXEL;
+  public static final dev.superink.SuperInkView$EraserMode STROKE;
+  public static dev.superink.SuperInkView$EraserMode[] values();
+  public static dev.superink.SuperInkView$EraserMode valueOf(java.lang.String);
+}
+
+public final class dev.superink.SuperInkView$MarkerShade extends java.lang.Enum<dev.superink.SuperInkView$MarkerShade> {
+  public static final dev.superink.SuperInkView$MarkerShade LIGHT;
+  public static final dev.superink.SuperInkView$MarkerShade GRAY;
+  public static final dev.superink.SuperInkView$MarkerShade DARK;
+  public static dev.superink.SuperInkView$MarkerShade[] values();
+  public static dev.superink.SuperInkView$MarkerShade valueOf(java.lang.String);
+}
+
+public interface dev.superink.SuperInkView$Observer {
+  public abstract void input(long, int, int, float);
+  public abstract void frame(long);
+  public abstract void previewUnavailable();
+  public default void dot(long, long);
+  public default void penLift(float);
+  public default void penPressure(float, float);
+}
+
+public final class dev.superink.SuperInkView$PenMode extends java.lang.Enum<dev.superink.SuperInkView$PenMode> {
+  public static final dev.superink.SuperInkView$PenMode AUTO;
+  public static final dev.superink.SuperInkView$PenMode FIXED;
+  public static final dev.superink.SuperInkView$PenMode PRESSURE;
+  public static final dev.superink.SuperInkView$PenMode MARKER;
+  public static final dev.superink.SuperInkView$PenMode CALLIGRAPHY;
+  public static dev.superink.SuperInkView$PenMode[] values();
+  public static dev.superink.SuperInkView$PenMode valueOf(java.lang.String);
+}
+
+public final class dev.superink.SuperInkView$ScaleMode extends java.lang.Enum<dev.superink.SuperInkView$ScaleMode> {
+  public static final dev.superink.SuperInkView$ScaleMode FIT;
+  public static final dev.superink.SuperInkView$ScaleMode FIT_WIDTH;
+  public static dev.superink.SuperInkView$ScaleMode[] values();
+  public static dev.superink.SuperInkView$ScaleMode valueOf(java.lang.String);
+}
+
+Portable C API
+
+typedef struct ink_canvas ink_canvas;
+typedef struct { float x, y, pressure; uint32_t time_ms; } ink_point;
+typedef struct { int left, top, right, bottom; } ink_rect;
+typedef enum {
+    INK_PEN,
+    INK_ERASER,
+    INK_CLEAR,
+    INK_STROKE_ERASER,
+    INK_FIXED_PEN,
+    INK_MARKER,
+    INK_CALLIGRAPHY,
+    INK_LIGHT_MARKER,
+    INK_DARK_MARKER,
+    INK_DIRECTIONAL_CALLIGRAPHY
+} ink_tool;
+typedef struct {
+    ink_tool tool;
+    float width;
+    const ink_point *points;
+    size_t count;
+} ink_stroke;
+size_t ink_bytes(int width, int height, size_t max_points, size_t max_strokes);
+ink_canvas *ink_init(void *storage, size_t bytes, int width, int height,
+                     size_t max_points, size_t max_strokes);
+bool ink_begin(ink_canvas *, ink_tool, float width, ink_point);
+bool ink_append(ink_canvas *, ink_point);
+bool ink_commit(ink_canvas *);
+void ink_cancel(ink_canvas *);
+bool ink_undo(ink_canvas *);
+bool ink_redo(ink_canvas *);
+bool ink_clear(ink_canvas *);
+void ink_reset(ink_canvas *);
+size_t ink_count(const ink_canvas *);
+bool ink_can_redo(const ink_canvas *);
+bool ink_get_stroke(const ink_canvas *, size_t index, ink_stroke *out);
+const uint8_t *ink_pixels(const ink_canvas *);
+bool ink_take_dirty(ink_canvas *, ink_rect *out);
+bool ink_bounds(const ink_canvas *, ink_rect *out);
+typedef enum {
+    INK_GRAY8,
+    INK_ALPHA8,
+    INK_RGBA8888,
+    INK_ALPHA8_ERASE_PREVIEW,
+    INK_ALPHA8_ERASE_HATCH
+} ink_format;
+bool ink_copy_pixels(const ink_canvas *, ink_rect rect, ink_format format,
+                     void *dest, size_t bytes, size_t stride);
+typedef struct {
+    uint32_t width, height, strokes, cursor, points;
+} ink_file_info;
+size_t ink_encoded_size(const ink_canvas *);
+bool ink_encode(const ink_canvas *, void *out, size_t bytes);
+bool ink_file_header(const void *data, size_t bytes, ink_file_info *info);
+bool ink_decode(ink_canvas *, const void *data, size_t bytes);

@@ -1,0 +1,35 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = 'dev.superink.sketchpad'
+    compileSdk = 35
+    sourceSets.androidTest.java.srcDir '../superink/src/testSupport/java'
+    // Preserve in-place updates on machines with the original prototype debug key.
+    if (rootProject.file('.local/debug.keystore').isFile()) {
+        signingConfigs {
+            debug {
+                storeFile = rootProject.file('.local/debug.keystore')
+                storePassword = 'android'
+                keyAlias = 'superinkdebug'
+                keyPassword = 'android'
+            }
+        }
+    }
+    defaultConfig {
+        applicationId = 'dev.superink.sketchpad'
+        testInstrumentationRunner = "dev.superink.sketchpad.EmulatorChecks"
+        minSdk = 27
+        targetSdk = 35
+        versionCode = 26
+        versionName = '1.0.0'
+    }
+}
+
+// Set -PsuperinkAar=/path/to/superink.aar to test the distributable in isolation.
+dependencies {
+    if (providers.gradleProperty('superinkAar').isPresent()) {
+        implementation files(providers.gradleProperty('superinkAar').get())
+    } else {
+        implementation project(':superink')
+    }
+}

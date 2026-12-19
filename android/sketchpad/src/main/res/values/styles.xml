@@ -1,0 +1,26 @@
+<resources>
+    <style name="PaperTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#101010</item>
+        <item name="android:colorPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:backgroundDimAmount">0.10</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <string name="app_name">SuperInk</string>
+    <string name="practice_status">Test sheet · Temporary</string>
+    <string name="sheet_status">%1$s · %2$s</string>
+    <string name="opening">Opening…</string>
+    <string name="name_suggestion">Sheet %1$d</string>
+    <string name="my_sheet">My sheet</string>
+    <string name="test_sheet">Test sheet</string>
+    <string name="c_renderer">C renderer</string>
+    <string name="manta_preview">Manta preview</string>
+    <string name="early_dots">Show dots before pen-up</string>
+    <string name="filter_pen_lift">Ignore pen-lift movement</string>
+    <string name="clear_preview">Clear preview after a pause</string>
+    <string name="native_erasers">Use native eraser preview</string>
+</resources>

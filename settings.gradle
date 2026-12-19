@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'superink'
+include ':superink', ':sketchpad'
+project(':superink').projectDir = file('android/superink')
+project(':sketchpad').projectDir = file('android/sketchpad')
+include ':reply'
+project(':reply').projectDir = file('android/reply')

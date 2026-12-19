@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="@string/app_name" android:icon="@drawable/ic_reply"
+        android:supportsRtl="true" android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_rules" android:theme="@style/PaperTheme">
+        <activity android:name=".ReplyActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
